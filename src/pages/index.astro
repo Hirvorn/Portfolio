@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import Expertise from '../components/Expertise.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import AiMethod from '../components/AiMethod.astro';
+import Stack from '../components/Stack.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+import { personSchema, websiteSchema, personId } from '../lib/schema';
+import { absolute } from '../lib/url';
+
+const title = `${profile.name} — Senior Android Engineer · Kotlin & Compose Multiplatform`;
+const description =
+  'Senior Android Engineer in Turin, Italy. Kotlin Multiplatform & Compose Multiplatform expert with an AI-augmented workflow that ships tested, production-grade mobile features.';
+
+const schema = [
+  personSchema(),
+  websiteSchema(),
+  {
+    '@type': 'ProfilePage',
+    '@id': `${absolute()}#profilepage`,
+    url: absolute(),
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${absolute()}#website` },
+    mainEntity: { '@id': personId() },
+  },
+];
+---
+
+<Base title={title} description={description} path="" ogKey="index" type="profile" schema={schema}>
+  <Hero />
+  <ProofStrip />
+  <Expertise />
+  <WorkGrid />
+
+  <section id="ai" class="section" aria-labelledby="ai-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">03 / How I work with AI</p>
+        <h2 id="ai-title" class="section-title">AI-augmented engineering, <span class="accent">with a method.</span></h2>
+        <p class="section-lede">
+          Most people use AI to write code faster. I use it to understand requirements better, specify behaviour precisely and
+          prove it with tests — then let agents do the heavy lifting while I own every decision.
+        </p>
+      </header>
+      <AiMethod />
+    </div>
+  </section>
+
+  <Stack />
+  <Experience />
+  <Contact />
+</Base>

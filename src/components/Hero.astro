@@ -1,0 +1,330 @@
+---
+import { profile, figures } from '../data/profile';
+import { href } from '../lib/url';
+
+const log = [
+  { ok: true, label: 'requirement interrogated', value: '11 questions → 0 open' },
+  { ok: true, label: 'spec + acceptance criteria', value: '8 criteria' },
+  { ok: true, label: 'plan reviewed', value: '6 small steps' },
+  { ok: true, label: 'tests (shared + android + ios)', value: '42 passed' },
+  { ok: true, label: 'review: standards · spec · device', value: 'approved' },
+  { ok: false, label: 'staged rollout', value: '10% → 100%' },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container grid">
+    <div class="copy">
+      <p class="status mono">
+        <span class="dot" aria-hidden="true"></span>
+        <span>{profile.availability.label}</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>{profile.location.city}, {profile.location.countryCode}</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>open to relocation</span>
+        <span class="sep hide-sm" aria-hidden="true">/</span>
+        <span class="hide-sm"><time id="local-time" data-tz={profile.location.timeZone}>--:--</time> local</span>
+      </p>
+
+      <h1 id="hero-title">
+        <span class="name">{profile.name}</span>
+        <span class="role">
+          <span class="role-line">Senior Android Engineer</span>
+          <span class="role-line accent">Kotlin &amp; Compose Multiplatform</span>
+        </span>
+      </h1>
+
+      <p class="pitch">{profile.pitch}</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href={href('ai')}>How I work with AI</a>
+        <a class="btn ghost" href={href(profile.cvPath)} download="Gionata-Barale-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <figure class="terminal no-print" aria-label="Illustration: how a feature ships with my AI-augmented workflow">
+      <div class="term-bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <code>~/app — ship</code>
+      </div>
+      <pre class="term-body"><code><span class="prompt">$</span> ship feature/remote-unlock
+{log.map((l, i) => (
+  <span class="line" style={`--i:${i}`}><span class={l.ok ? 'ok' : 'run'}>{l.ok ? '✓' : '●'}</span> <span class="lbl">{l.label}</span> <span class="val">{l.value}</span>
+</span>
+))}<span class="line done" style={`--i:${log.length}`}><span class="ok">→</span> in production. <span class="cursor" aria-hidden="true">▍</span></span></code></pre>
+      <figcaption class="mono">illustrative · the method behind every feature I ship</figcaption>
+    </figure>
+  </div>
+
+  <div class="container">
+    <dl class="figures">
+      {figures.map((f) => (
+        <div class="figure">
+          <dt class="mono">{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const el = document.getElementById('local-time');
+    if (!el) return;
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.tz });
+    const tick = () => (el.textContent = fmt.format(new Date()));
+    tick();
+    setInterval(tick, 30000);
+  })();
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(3.5rem, 2rem + 6vw, 8rem) 0;
+    overflow: hidden;
+  }
+  .hero::before {
+    /* faint engineering grid, fading out */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 20%, #000 10%, transparent 75%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 42rem;
+    height: 42rem;
+    right: -12rem;
+    top: -14rem;
+    background: radial-gradient(circle, rgb(212 255 63 / 0.12), transparent 60%);
+    filter: blur(20px);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--fg-muted);
+    font-size: var(--step--1);
+    margin-bottom: 2rem;
+  }
+  .sep {
+    color: var(--fg-faint);
+  }
+  .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgb(212 255 63 / 0.6);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 10px rgb(212 255 63 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(212 255 63 / 0);
+    }
+  }
+  h1 {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .name {
+    font-size: var(--step-5);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    font-weight: 650;
+  }
+  .role {
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .role-line {
+    display: block;
+  }
+  .pitch {
+    margin-top: 1.75rem;
+    max-width: 38rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .ghost {
+    border-color: transparent;
+    color: var(--fg-muted);
+  }
+
+  /* Terminal */
+  .terminal {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--bg-raised), var(--bg));
+    box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.02) inset;
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .term-bar span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .term-bar code {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--fg-faint);
+  }
+  .term-body {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.84rem);
+    line-height: 2;
+    white-space: pre-wrap;
+    color: var(--fg);
+  }
+  .prompt {
+    color: var(--accent);
+  }
+  .line {
+    display: block;
+  }
+  .ok {
+    color: var(--accent);
+  }
+  .run {
+    color: #ffb547;
+  }
+  .lbl {
+    color: var(--fg-muted);
+  }
+  .val {
+    color: var(--fg-faint);
+    float: right;
+  }
+  .cursor {
+    color: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      opacity: 0;
+      animation: type-in 0.35s var(--ease) forwards;
+      animation-delay: calc(0.5s + var(--i) * 0.38s);
+    }
+    @keyframes type-in {
+      from {
+        opacity: 0;
+        transform: translateX(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+  .terminal figcaption {
+    padding: 0 1.25rem 1rem;
+    color: var(--fg-faint);
+    font-size: 0.7rem;
+  }
+
+  /* Figures */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(3.5rem, 2rem + 5vw, 6rem);
+    border-top: 1px solid var(--line);
+  }
+  .figure {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.4rem;
+    padding: 1.5rem 1.25rem 0 0;
+  }
+  .figure + .figure {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
+  }
+  .figure dd {
+    margin: 0;
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .figure dt {
+    color: var(--fg-faint);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .figure:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .figure:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+      margin-top: 1.5rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .hide-sm {
+      display: none;
+    }
+    .val {
+      float: none;
+      display: block;
+      padding-left: 1.3em;
+      line-height: 1.3;
+      margin-bottom: 0.4em;
+    }
+  }
+</style>

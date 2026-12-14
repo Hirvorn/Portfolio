@@ -1,0 +1,55 @@
+---
+import { stack } from '../data/stack';
+---
+
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">04 / Toolbox</p>
+      <h2 id="stack-title" class="section-title">The stack behind the work.</h2>
+    </header>
+    <dl class="stack">
+      {stack.map((g) => (
+        <div class="row reveal">
+          <dt class="mono">{g.group}</dt>
+          <dd>
+            <ul role="list" class="tags">
+              {g.items.map((i) => <li class="tag">{i}</li>)}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .stack {
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 1rem 2rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  dt {
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  dd {
+    margin: 0;
+  }
+  .tag {
+    font-size: 0.8rem;
+    color: var(--fg);
+  }
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

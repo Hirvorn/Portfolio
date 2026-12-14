@@ -1,0 +1,55 @@
+---
+import { absolute } from '../lib/url';
+import { profile, knowsAbout } from '../data/profile';
+
+export interface Props {
+  title: string;
+  description: string;
+  /** Site-relative path of the page, without base. '' for home. */
+  path: string;
+  /** Key used for the generated OG image: og/<ogKey>.png */
+  ogKey: string;
+  type?: 'website' | 'profile' | 'article';
+  noindex?: boolean;
+  /** schema.org nodes, merged into a single @graph. */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, path, ogKey, type = 'website', noindex = false, schema = [] } = Astro.props;
+const canonical = absolute(path);
+const ogImage = absolute(`og/${ogKey}.png`);
+const graph = { '@context': 'https://schema.org', '@graph': schema };
+// Paste the token from Google Search Console here to verify the property.
+const GOOGLE_SITE_VERIFICATION = '';
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="author" content={profile.name} />
+<meta name="keywords" content={knowsAbout.join(', ')} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+{GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={`${profile.name} — ${profile.jobTitle}`} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta property="og:locale" content="en_US" />
+{type === 'profile' && <meta property="profile:first_name" content={profile.givenName} />}
+{type === 'profile' && <meta property="profile:last_name" content={profile.familyName} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="sitemap" href={absolute('sitemap-index.xml')} />
+<link rel="alternate" type="text/plain" title="LLM-readable profile" href={absolute('llms.txt')} />
+
+{schema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}

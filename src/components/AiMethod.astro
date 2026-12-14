@@ -1,0 +1,230 @@
+---
+import { steps, principles } from '../data/ai-method';
+import { href } from '../lib/url';
+
+export interface Props {
+  /** Full version (used on /ai) shows every step's detail. */
+  full?: boolean;
+}
+const { full = false } = Astro.props;
+---
+
+<div class:list={['method', { full }]}>
+  <ol class="pipeline" role="list">
+    {steps.map((s, i) => (
+      <li class="step reveal" id={full ? s.id : undefined}>
+        <div class="step-head">
+          <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
+          <code class="cmd">{s.cmd}</code>
+        </div>
+        <h3>{s.name}</h3>
+        <p class="summary">{s.summary}</p>
+        {full && <p class="detail">{s.detail}</p>}
+        <p class="artifact mono"><span aria-hidden="true">⤷</span> {s.artifact}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="principles">
+    {principles.map((p) => (
+      <div class="principle reveal">
+        <h3>{p.title}</h3>
+        <p>{p.body}</p>
+      </div>
+    ))}
+  </div>
+
+  {!full && (
+    <p class="cta-row">
+      <a class="btn" href={href('ai')}>Read the full method <span class="arrow" aria-hidden="true">→</span></a>
+    </p>
+  )}
+</div>
+
+<style>
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    overflow: hidden;
+  }
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.5rem 1.25rem 1.4rem;
+  }
+  .step + .step {
+    border-left: 1px solid var(--line);
+  }
+  .step::after {
+    /* connector arrow */
+    content: '';
+    position: absolute;
+    top: 1.95rem;
+    right: -5px;
+    width: 9px;
+    height: 9px;
+    border-top: 1px solid var(--line-strong);
+    border-right: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    transform: rotate(45deg);
+    z-index: 1;
+  }
+  .step:last-child::after {
+    display: none;
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .num {
+    color: var(--accent);
+  }
+  .cmd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--fg-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  h3 {
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .summary {
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .detail {
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .artifact {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--line);
+    color: var(--fg);
+    font-size: 0.72rem;
+  }
+  .step:last-child .artifact {
+    color: var(--accent);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .principle {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .principle h3 {
+    margin-bottom: 0.6rem;
+  }
+  .principle p {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .cta-row {
+    margin-top: 2.5rem;
+  }
+
+  /* Full (/ai page): steps stack as a timeline */
+  .full .pipeline {
+    grid-template-columns: 1fr;
+  }
+  .full .step {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-areas: 'head title detail' 'head summary detail' 'head artifact detail';
+    column-gap: 2rem;
+    row-gap: 0.4rem;
+    padding: 2rem;
+  }
+  .full .step + .step {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .full .step::after {
+    display: none;
+  }
+  .full .step-head {
+    grid-area: head;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .full h3 {
+    grid-area: title;
+    font-size: var(--step-1);
+  }
+  .full .summary {
+    grid-area: summary;
+  }
+  .full .detail {
+    grid-area: detail;
+    font-size: 1rem;
+  }
+  .full .artifact {
+    grid-area: artifact;
+    border-top: 0;
+    padding-top: 0.5rem;
+  }
+
+  @media (max-width: 1100px) {
+    .pipeline {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .step:nth-child(4) {
+      border-left: 0;
+    }
+    .step:nth-child(n + 4) {
+      border-top: 1px solid var(--line);
+    }
+    .step:nth-child(3)::after {
+      display: none;
+    }
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .full .step {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'head' 'title' 'summary' 'detail' 'artifact';
+    }
+    .full .step-head {
+      flex-direction: row;
+    }
+  }
+  @media (max-width: 640px) {
+    .pipeline {
+      grid-template-columns: 1fr;
+    }
+    .step + .step {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .step::after {
+      display: none;
+    }
+    .principles {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .full .step {
+      padding: 1.5rem 1.25rem;
+    }
+  }
+</style>

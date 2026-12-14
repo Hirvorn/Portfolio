@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base title="Page not found | Gionata Barale" description="This page does not exist." path="404" ogKey="index" noindex>
+  <section class="container nf">
+    <p class="mono accent">404 · route not found</p>
+    <h1>This screen was never shipped.</h1>
+    <p class="muted">The page you are looking for doesn’t exist — but the rest of the portfolio does.</p>
+    <p><a class="btn btn-primary" href={href()}>Back to home <span class="arrow" aria-hidden="true">→</span></a></p>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(5rem, 3rem + 10vw, 12rem);
+  }
+  h1 {
+    font-size: var(--step-4);
+  }
+</style>

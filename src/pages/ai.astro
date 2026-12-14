@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import AiMethod from '../components/AiMethod.astro';
+import { articleSchema, breadcrumbs, personSchema } from '../lib/schema';
+import { href } from '../lib/url';
+
+const title = 'How I build software with AI: a test-first method | Gionata Barale';
+const description =
+  'A structured, AI-augmented engineering method for mobile teams: interrogate requirements, write specs, plan, agent-driven TDD, review and ship to production.';
+const schema = [
+  personSchema(),
+  articleSchema({
+    title: 'How I build software with AI',
+    description,
+    path: 'ai',
+    keywords: ['AI-assisted software engineering', 'agentic coding', 'Claude Code', 'spec-driven development', 'TDD', 'context engineering'],
+  }),
+  breadcrumbs([
+    { name: 'Home', path: '' },
+    { name: 'How I work with AI', path: 'ai' },
+  ]),
+];
+---
+
+<Base title={title} description={description} path="ai" ogKey="ai" type="article" schema={schema}>
+  <article>
+    <header class="container page-head">
+      <nav aria-label="Breadcrumb" class="crumbs mono"><a href={href()}>Home</a> <span aria-hidden="true">/</span> <span aria-current="page">AI method</span></nav>
+      <p class="eyebrow">Method</p>
+      <h1>How I build software with AI.</h1>
+      <p class="lede">
+        AI can make a team ten times faster at producing code — and ten times faster at producing bugs. The difference is
+        method. This is the one I use to take a feature from a vague request to production with higher quality than before,
+        not lower.
+      </p>
+    </header>
+
+    <div class="container prose-wrap">
+      <section class="prose" aria-labelledby="why">
+        <h2 id="why">Why a method matters</h2>
+        <p>
+          Unstructured “vibe coding” optimises for the first demo. Real products — the kind that unlock cars or move money —
+          need something else: behaviour that is specified, verified and maintainable a year later by someone who wasn’t
+          there. My approach treats AI agents like extremely fast, extremely literal teammates. They are only as good as the
+          context, the constraints and the feedback loops you give them.
+        </p>
+        <p>
+          So I invest where it pays off: in <strong>requirements</strong>, in <strong>specifications that a machine can
+          check</strong>, and in <strong>tests that act as the contract</strong>. Once those exist, agents can implement at
+          speed and the result is still trustworthy.
+        </p>
+      </section>
+    </div>
+
+    <section class="container block" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title" class="section-title">The pipeline, step by step</h2>
+      <AiMethod full />
+    </section>
+
+    <div class="container prose-wrap">
+      <section class="prose" aria-labelledby="context">
+        <h2 id="context">Context engineering: giving agents a senior’s memory</h2>
+        <p>
+          The biggest lever is not the prompt — it is the context. Each codebase I work in has a project memory that
+          describes its architecture, conventions and domain vocabulary; reusable skills for recurring tasks such as TDD,
+          code review or writing a PR; and specialised sub-agents for exploration, planning and review. New features start
+          with the same knowledge a senior teammate would bring.
+        </p>
+        <h2 id="mobile">Why it works especially well for mobile and KMP</h2>
+        <p>
+          Mobile and Kotlin Multiplatform code is full of precise, repetitive work: <code>expect</code>/<code>actual</code>
+          pairs, platform wiring, state machines, mappers and test scaffolding. With clear specs and tests in place, agents
+          handle that work reliably, and I can focus on architecture, product trade-offs and the edge cases that matter to
+          users.
+        </p>
+        <h2 id="not">What AI does not do</h2>
+        <ul>
+          <li>It does not decide architecture or product trade-offs — I do, with the team.</li>
+          <li>It does not merge code nobody reviewed.</li>
+          <li>It does not replace testing on real devices and real vehicles.</li>
+        </ul>
+        <h2 id="proof">Proof, not promises</h2>
+        <p>
+          Since my team adopted this workflow, test coverage, risk management and defect rates have improved dramatically.
+          The bottleneck moved to code review, so we changed the way we work to make review a first-class step.
+        </p>
+        <p class="next">
+          <a class="btn btn-primary" href={`${href()}#contact`}>Talk to me about it <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href={href('work/kotlin-multiplatform')}>See how I approach KMP</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page-head {
+    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .crumbs {
+    color: var(--fg-faint);
+  }
+  .crumbs a {
+    color: var(--fg-muted);
+  }
+  h1 {
+    font-size: var(--step-5);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+  .lede {
+    font-size: var(--step-1);
+    color: var(--fg-muted);
+    max-width: 48rem;
+    line-height: 1.5;
+  }
+  .block {
+    padding-top: var(--section-space);
+  }
+  .block .section-title {
+    font-size: var(--step-3);
+    margin-bottom: 2.5rem;
+  }
+  .prose-wrap {
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+</style>

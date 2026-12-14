@@ -1,0 +1,122 @@
+---
+import { pillars } from '../data/expertise';
+import { href, isTodo } from '../lib/url';
+---
+
+<section id="expertise" class="section" aria-labelledby="expertise-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">01 / Core expertise</p>
+      <h2 id="expertise-title" class="section-title">Three things I do <span class="accent">exceptionally</span> well.</h2>
+      <p class="section-lede">
+        Native Android depth, multiplatform reach, and an engineering workflow where AI makes quality faster instead of riskier.
+      </p>
+    </header>
+
+    <div class="pillars">
+      {pillars.map((p) => (
+        <article class={`pillar reveal pillar-${p.id}`} aria-labelledby={`pillar-${p.id}`}>
+          <div class="pillar-top">
+            <span class="idx mono">{p.index}</span>
+            <p class="kicker mono">{p.kicker}</p>
+          </div>
+          <h3 id={`pillar-${p.id}`}>{p.title}</h3>
+          <p class="claim">{p.claim}</p>
+          <ul class="proof-list">
+            {p.proof.map((pt) => <li data-todo={isTodo(pt) ? 'true' : undefined}>{pt}</li>)}
+          </ul>
+          <ul class="tags" role="list" aria-label={`${p.title} skills`}>
+            {p.tags.map((t) => <li class="tag">{t}</li>)}
+          </ul>
+          {p.link && <a class="more link" href={href(p.link.href)}>{p.link.label} <span aria-hidden="true">→</span></a>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .pillar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    overflow: hidden;
+    transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .pillar:hover {
+    border-color: var(--line-strong);
+  }
+  .pillar::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent 70%);
+    opacity: 0.8;
+  }
+  .pillar-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+  .idx {
+    color: var(--accent);
+  }
+  .kicker {
+    color: var(--fg-faint);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  h3 {
+    font-size: var(--step-2);
+  }
+  .claim {
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .proof-list {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0;
+    list-style: none;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .proof-list li {
+    position: relative;
+    padding-left: 1.2rem;
+  }
+  .proof-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+  .tags {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+  .more {
+    font-size: 0.95rem;
+    color: var(--fg);
+  }
+  @media (max-width: 1080px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

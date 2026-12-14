@@ -1,0 +1,158 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { articleSchema, breadcrumbs, personSchema } from '../../lib/schema';
+import { href, isTodo } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const path = `work/${entry.id}`;
+const schema = [
+  personSchema(),
+  articleSchema({ title: d.title, description: d.description, path, keywords: d.tags }),
+  breadcrumbs([
+    { name: 'Home', path: '' },
+    { name: 'Work', path: '#work' },
+    { name: d.title, path },
+  ]),
+];
+const facts = [
+  { k: 'Client', v: d.client },
+  { k: 'Role', v: d.role },
+  { k: 'Period', v: d.period },
+];
+---
+
+<Base title={`${d.title} | Gionata Barale`} description={d.description} path={path} ogKey={path} type="article" schema={schema}>
+  <article class="container case">
+    <header class="head">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <a href={href()}>Home</a> <span aria-hidden="true">/</span>
+        <a href={`${href()}#work`}>Work</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">Case study</span>
+      </nav>
+      <h1>{d.title}</h1>
+      <p class="outcome" data-todo={isTodo(d.outcome) ? 'true' : undefined}>{d.outcome}</p>
+      <dl class="facts">
+        {facts.map((f) => (
+          <div>
+            <dt class="mono">{f.k}</dt>
+            <dd data-todo={f.v.includes('TODO') ? 'true' : undefined}>{f.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul role="list" class="tags" aria-label="Technologies">
+        {d.tags.map((t) => <li class="tag">{t}</li>)}
+      </ul>
+    </header>
+
+    <div class="prose body">
+      <Content />
+    </div>
+
+    <footer class="case-foot">
+      <a class="next-link" href={href(`work/${next.id}`)}>
+        <span class="mono muted">Next case study</span>
+        <span class="next-title">{next.data.title} <span aria-hidden="true">→</span></span>
+      </a>
+      <div class="cta">
+        <a class="btn btn-primary" href={`${href()}#contact`}>Work with me <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href={href('ai')}>How I work with AI</a>
+      </div>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .case {
+    padding-top: clamp(3rem, 2rem + 5vw, 6rem);
+  }
+  .head {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 62rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .crumbs {
+    color: var(--fg-faint);
+  }
+  .crumbs a {
+    color: var(--fg-muted);
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.05em;
+  }
+  .outcome {
+    font-size: var(--step-1);
+    color: var(--fg-muted);
+    line-height: 1.45;
+    max-width: 48rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .facts dt {
+    color: var(--fg-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+  .facts dd {
+    margin: 0;
+    line-height: 1.4;
+  }
+  .body {
+    padding-top: 3rem;
+  }
+  .case-foot {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .next-link {
+    display: grid;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+  .next-title {
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    transition: color 0.2s;
+  }
+  .next-link:hover .next-title {
+    color: var(--accent);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (max-width: 720px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

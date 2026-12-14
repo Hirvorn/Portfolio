@@ -1,0 +1,129 @@
+---
+import { experience, education } from '../data/experience';
+import { profile } from '../data/profile';
+import { isTodo } from '../lib/url';
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">05 / Experience</p>
+      <h2 id="experience-title" class="section-title">From factory floors to connected cars.</h2>
+    </header>
+
+    <ol role="list" class="timeline">
+      {experience.map((r) => (
+        <li class="entry reveal">
+          <div class="when mono">
+            <span data-todo={isTodo(r.period) || r.period.includes('TODO') ? 'true' : undefined}>{r.period}</span>
+            {r.current && <span class="now">now</span>}
+          </div>
+          <div class="what">
+            <h3>{r.role}</h3>
+            <p class="where">
+              <span data-todo={isTodo(r.company) ? 'true' : undefined}>{r.company}</span>
+              <span class="muted"> · {r.place}</span>
+            </p>
+            <ul class="hl">
+              {r.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="extra">
+      <div>
+        <h3 class="mono label">Education</h3>
+        <ul role="list">
+          {education.map((e) => (
+            <li><strong>{e.title}</strong> <span class="muted">— {e.place}{e.note && `, ${e.note.toLowerCase()}`}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="mono label">Languages</h3>
+        <ul role="list">
+          {profile.languages.map((l) => (
+            <li><strong>{l.name}</strong> <span class="muted">— {l.level}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 1rem 2rem;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .when {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--fg-faint);
+    padding-top: 0.3rem;
+  }
+  .now {
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+  }
+  .where {
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+  .hl {
+    margin-top: 0.9rem;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--fg-muted);
+    font-size: 0.97rem;
+    max-width: 62rem;
+  }
+  .hl li::marker {
+    color: var(--fg-faint);
+  }
+  .extra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .extra ul {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+  .label {
+    color: var(--fg-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+  }
+  strong {
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .entry,
+    .extra {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

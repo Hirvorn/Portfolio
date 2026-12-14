@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+  Source of public/cv.pdf. Edit this file, then run `npm run cv`.
+  Designed for people, but kept ATS-friendly: the DOM reads top to bottom in a logical order,
+  all content is real text (no text in images), and section names are standard.
+  Facts must match src/data and src/content.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gionata Barale — Senior Android Engineer (Kotlin Multiplatform, Compose) — CV</title>
+<meta name="author" content="Gionata Barale">
+<style>
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+
+  @page { size: A4; margin: 13mm 0 12mm; }
+  @page :first { margin-top: 0; }
+
+  :root {
+    --ink: #15161a; --body: #2b2d33; --muted: #6b6e76; --faint: #9a9ca3;
+    --rule: #e4e5e8; --paper-2: #f5f6f2;
+    --dark: #0d0e10; --lime: #d4ff3f; --olive: #4a7a0c; --lime-tint: #eef8cf;
+    --pad: 15mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'Inter Tight', Arial, sans-serif; font-size: 9.2pt; line-height: 1.42; color: var(--body); }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { padding: 0 var(--pad); }
+
+  /* ── Header band ── */
+  .hero { background: radial-gradient(circle at 96% -10%, rgb(212 255 63 / 0.17), transparent 38%), var(--dark); color: #ededE8; padding: 13mm var(--pad) 9mm; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 7.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); margin: 0 0 4pt; }
+  .eyebrow .dot { display: inline-block; width: 6pt; height: 6pt; border-radius: 50%; background: var(--lime); margin-right: 5pt; vertical-align: 0.5pt; box-shadow: 0 0 0 2.5pt rgb(212 255 63 / 0.22); }
+  h1 { font-size: 30pt; font-weight: 750; letter-spacing: -0.03em; line-height: 1; margin: 0; color: #fff; }
+  .headline { font-size: 12pt; font-weight: 500; margin: 5pt 0 9pt; color: #d8d8d2; letter-spacing: -0.005em; }
+  .headline b { color: var(--lime); font-weight: 650; }
+  .contact { display: flex; flex-wrap: wrap; gap: 3pt 10pt; margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 7.2pt; color: #b9b9b2; }
+  .contact span::before { content: ''; display: inline-block; width: 3.5pt; height: 3.5pt; background: var(--lime); margin-right: 5pt; vertical-align: 1pt; }
+
+  /* ── Key figures ── */
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 var(--pad); border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+  .fig { padding: 7pt 10pt 7pt 12pt; border-left: 1px solid var(--rule); }
+  .fig:first-child { border-left: 0; padding-left: 0; }
+    .fig b { display: block; font-size: 17pt; font-weight: 750; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
+  .fig b small { font-size: 10pt; font-weight: 600; color: var(--olive); margin-left: 1pt; }
+  .fig span { display: block; font-size: 7.4pt; color: var(--muted); line-height: 1.3; margin-top: 2pt; }
+
+  /* ── Sections ── */
+  h2 { display: flex; align-items: center; gap: 7pt; font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; font-weight: 600;
+       text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); margin: 12pt 0 6pt; break-after: avoid; }
+  h2::before { content: ''; width: 9pt; height: 9pt; background: var(--lime); border-radius: 2pt; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  p { margin: 0 0 4pt; }
+  .summary { font-size: 10pt; line-height: 1.5; color: var(--ink); }
+  .summary strong { font-weight: 650; }
+
+  /* ── Experience timeline ── */
+  .company { margin: 0 0 9pt 3.5pt; padding-left: 11.5pt; border-left: 1.2pt solid var(--rule); }
+  .co-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; margin-bottom: 1pt; break-after: avoid; }
+  .co-head h3::before { content: ''; display: inline-block; width: 8pt; height: 8pt; border-radius: 50%; margin: 0 7.5pt 0 -16.3pt;
+                        vertical-align: 0.5pt; background: #fff; border: 2pt solid var(--ink); box-sizing: border-box; }
+  .company.current .co-head h3::before { background: var(--lime); }
+  .co-head h3 { font-size: 11.5pt; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+  .co-head h3 .place { font-weight: 450; color: var(--muted); font-size: 9pt; letter-spacing: 0; }
+  .when { font-family: 'JetBrains Mono', monospace; font-size: 7.6pt; color: var(--muted); white-space: nowrap; }
+  .role { margin-top: 5pt; break-inside: avoid-page; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; break-after: avoid; }
+  .role-head h4 { font-size: 9.6pt; font-weight: 650; color: var(--olive); margin: 0; }
+  .now { font-family: 'JetBrains Mono', monospace; font-size: 6.6pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+         background: var(--lime); color: var(--dark); padding: 0.8pt 4pt; border-radius: 3pt; margin-left: 5pt; vertical-align: 1pt; }
+  ul { margin: 3pt 0 0; padding-left: 10pt; }
+  li { margin: 0 0 2.6pt; padding-left: 1pt; }
+  li::marker { content: '▸ '; color: var(--olive); font-size: 7pt; }
+  li b { color: var(--ink); font-weight: 650; }
+
+  /* ── Skills ── */
+  .skills { display: grid; grid-template-columns: 31mm 1fr; gap: 4.5pt 10pt; align-items: baseline; }
+  .skills dt { font-size: 8.2pt; font-weight: 650; color: var(--ink); }
+  .skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 3pt; }
+  .chip { font-size: 7.9pt; padding: 1.2pt 5pt; border-radius: 3pt; background: var(--paper-2); border: 1px solid var(--rule); color: var(--body); white-space: nowrap; }
+  .chip.key { background: var(--lime-tint); border-color: #cfe68a; color: var(--ink); font-weight: 600; }
+
+  /* ── Bottom grid ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; break-inside: avoid; }
+  .edu p b { color: var(--ink); font-weight: 650; }
+  .edu p span { color: var(--muted); }
+  .gdpr { margin: 12pt 0 0; font-size: 6.8pt; color: var(--faint); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow"><span class="dot"></span>Open to new opportunities · Turin, Italy</p>
+  <h1>Gionata Barale</h1>
+  <p class="headline">Senior Android Engineer · Tech Lead — <b>Kotlin Multiplatform &amp; Compose Multiplatform</b></p>
+  <p class="contact">
+    <span><a href="tel:+393421587525">+39 342 1587 525</a></span>
+    <span><a href="mailto:barale.gionata@gmail.com">barale.gionata@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/gionata-barale">linkedin.com/in/gionata-barale</a></span>
+    <span><a href="https://hirvorn.github.io/Portfolio/">hirvorn.github.io/Portfolio</a></span>
+  </p>
+</header>
+
+<section class="figures" aria-label="Key figures">
+  <div class="fig"><b>14</b><span>car brands running my code at Stellantis</span></div>
+  <div class="fig"><b>30<small>%</small></b><span>code shared via KMP, from 0%, heading to ~70%</span></div>
+  <div class="fig"><b>1st</b><span>team in the group to fully migrate to Jetpack Compose</span></div>
+  <div class="fig"><b>13<small>+</small></b><span>years shipping software, since 2013</span></div>
+</section>
+
+<main class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">
+    Senior Android Engineer and tech lead on the connected-car app of <strong>14 Stellantis brands</strong>, owning
+    security-critical features such as Remote Commands. I introduced <strong>Jetpack Compose</strong> to my team and led
+    its full migration, and I drive <strong>Kotlin Multiplatform</strong> adoption across Android and iOS. I work with a
+    disciplined, <strong>AI-augmented workflow</strong> (requirements → specs → tests → agents → human review) that turns
+    product ideas into tested, production-grade features.
+  </p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="company current">
+    <div class="co-head"><h3>Stellantis <span class="place">· Turin, Italy</span></h3><span class="when">Jul 2022 – Present</span></div>
+
+    <div class="role">
+      <div class="role-head"><h4>Senior Android Engineer · Tech Lead<span class="now">Now</span></h4><span class="when">Mar 2023 – Present</span></div>
+      <ul>
+        <li><b>14 brands, one app.</b> Tech lead on the next-generation connected-car Android app for Abarth, Alfa Romeo, Chrysler, Citroën, Dodge, DS, FIAT, Jeep, Lancia, Maserati, Opel, Peugeot, Ram and Vauxhall, plus the Free2Move and Leasys mobility services and a collaboration with Leapmotor.</li>
+        <li><b>Remote Commands.</b> Own lock/unlock, horn and lights, climate, charging and many more security-critical commands: state-machine design, re-authentication with PIN or biometrics, an isolated security module and thousands of scenarios covered by unit tests. Result: far fewer defects and a much higher command success rate.</li>
+        <li><b>Kotlin Multiplatform.</b> Drive KMP adoption with several teams: domain, data and framework layers shared through expect/actual for Android and iOS, presentation moving to Compose Multiplatform. Shared code grew from 0% to 30%, targeting ~70%.</li>
+        <li><b>Jetpack Compose.</b> Introduced Compose after several proofs of concept and led the team’s full migration from XML Views, the first in the group. Now support other teams with workshops, pairing, shared libraries and guidelines.</li>
+        <li><b>Design system &amp; UI quality.</b> Per-brand themed Compose component library: faster screen development, high fidelity to Figma and requirements, much higher UI test coverage (Compose testing APIs, Espresso, Roborazzi).</li>
+        <li><b>AI-augmented engineering.</b> Lead a specs-and-tests-first workflow where agents implement and every change is reviewed, improving test coverage, risk management and defect rates.</li>
+        <li><b>Architecture &amp; team.</b> Evolved MVVM to MVI, adopted Koin and the move from Retrofit to Ktor; SAFe 6.0 release train with backend, vehicle and QA teams; mentor junior developers.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-head"><h4>Senior Android Developer · Google Play Developer</h4><span class="when">Jul 2022 – Mar 2023</span></div>
+      <ul>
+        <li><b>Bluetooth LE service.</b> Designed and built the app’s main BLE communication service with the vehicle (2022–2023): one owner for the connection lifecycle, a Coroutines/Flow API with timeouts and retries, protocol separated from transport and unit-testable without a car.</li>
+        <li><b>Google Play Console (2022–2025).</b> European owner: staged rollouts with go/no-go criteria, Android vitals and Firebase Crashlytics as release gates, for apps used by hundreds of thousands of drivers. Now collaborate with the dedicated team that took over.</li>
+        <li><b>Standards &amp; mentoring.</b> Set coding standards and best practices for the Alfa Romeo, Dodge and Maserati apps; code reviews and mentoring of junior developers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="company">
+    <div class="co-head"><h3>Etinet <span class="place">· Savigliano, Italy</span></h3><span class="when">2020 – Jun 2022</span></div>
+    <div class="role">
+      <div class="role-head"><h4>Android Developer · SaaS &amp; Web Developer</h4></div>
+      <ul>
+        <li><b>Banking &amp; energy apps.</b> Kotlin Android apps for Banca del Piemonte, Repower, Banco Azzoaglio, Valtek, Desa and others: biometrics backed by the Android Keystore, encrypted storage, certificate pinning, modular architecture; Jetpack Compose on the newer apps.</li>
+        <li><b>More mobile.</b> Android apps in Java and Kotlin for TheWineSider, Essedue, Register, Pingueen and others.</li>
+        <li><b>Backend &amp; web.</b> Node.js database services designed for millions of daily requests; web management systems, SaaS and CMS for La Stampa, Specchio dei Tempi, CoRipet and Campra Marmi.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="company">
+    <div class="co-head"><h3>Bottero Glass Technologies <span class="place">· Cuneo, Italy</span></h3><span class="when">2018</span></div>
+    <div class="role">
+      <div class="role-head"><h4>C++ / C# Developer · Junior Data Analyst</h4></div>
+      <ul>
+        <li>Multi-threaded client/server software classifying critical real-time data from Siemens PLCs; algorithm and data-structure optimisation; remote maintenance of codebases for plants in 8 countries (China, India, Brazil, Slovakia, Czechia, Germany, France, Italy).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="company">
+    <div class="co-head"><h3>Freelance <span class="place">· Cuneo &amp; Turin, Italy</span></h3><span class="when">2013 – 2020</span></div>
+    <div class="role">
+      <div class="role-head"><h4>Android / C# Developer</h4></div>
+      <ul>
+        <li>Apps and management systems for local businesses, including a DJI drone companion app for flight statistics and analytics. Until 2018, also IT hardware specialist, network technician and web developer.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Mobile &amp; multiplatform</dt>
+    <dd><span class="chip key">Kotlin</span> <span class="chip key">Jetpack Compose</span> <span class="chip key">Kotlin Multiplatform (KMP)</span> <span class="chip key">Compose Multiplatform (CMP)</span> <span class="chip">Android SDK</span> <span class="chip">Coroutines &amp; Flow</span> <span class="chip">Jetpack Navigation</span> <span class="chip">Bluetooth Low Energy (BLE)</span> <span class="chip">Biometrics</span> <span class="chip">Android Keystore</span> <span class="chip">Swift interop</span></dd>
+    <dt>Architecture</dt>
+    <dd><span class="chip key">Clean Architecture</span> <span class="chip key">MVI</span> <span class="chip">MVVM</span> <span class="chip">Modularisation</span> <span class="chip">Koin</span> <span class="chip">Hilt</span> <span class="chip">Offline-first</span></dd>
+    <dt>Data &amp; networking</dt>
+    <dd><span class="chip key">Ktor</span> <span class="chip">Retrofit</span> <span class="chip">Room</span> <span class="chip">SQLDelight</span> <span class="chip">Realm</span> <span class="chip">Node.js</span> <span class="chip">PostgreSQL</span> <span class="chip">MySQL</span> <span class="chip">MongoDB</span></dd>
+    <dt>Quality &amp; delivery</dt>
+    <dd><span class="chip key">TDD</span> <span class="chip">JUnit</span> <span class="chip">Compose UI testing</span> <span class="chip">Espresso</span> <span class="chip">Roborazzi</span> <span class="chip">Detekt</span> <span class="chip">ktlint</span> <span class="chip">Gradle</span> <span class="chip">CI/CD (GitHub Actions)</span> <span class="chip">Git</span> <span class="chip">Google Play Console</span> <span class="chip">Firebase Crashlytics</span></dd>
+    <dt>AI-augmented engineering</dt>
+    <dd><span class="chip key">Claude Code</span> <span class="chip key">Agentic workflows</span> <span class="chip">Sub-agents</span> <span class="chip">Context engineering</span> <span class="chip">Spec-driven development</span> <span class="chip">AI code review</span></dd>
+    <dt>Also</dt>
+    <dd><span class="chip">Java</span> <span class="chip">TypeScript / JavaScript</span> <span class="chip">C++</span> <span class="chip">C#</span> <span class="chip">SQL</span> <span class="chip">SAFe 6.0</span> <span class="chip">Agile</span> <span class="chip">Tech leadership</span> <span class="chip">Mentoring</span></dd>
+  </dl>
+</section>
+
+<div class="grid2">
+  <section class="edu">
+    <h2>Education</h2>
+    <p><b>Computer Science</b><br><span>University of Turin · all exams completed</span></p>
+    <p><b>Diploma in Information Technology</b><br><span>ITIS “Mario Delpozzo”, Cuneo</span></p>
+    <h2>Languages</h2>
+    <p><b>Italian</b> <span>native</span> · <b>English</b> <span>fluent</span> · <b>French</b> <span>basic</span></p>
+  </section>
+  <section>
+    <h2>Looking for</h2>
+    <p>Senior / Staff mobile engineering roles in Android, Kotlin Multiplatform and Compose Multiplatform. Permanent contract preferred, selected freelance projects considered. Hybrid or on-site preferred, full remote possible; open to relocating abroad.</p>
+    <h2>Interests</h2>
+    <p>Guitar · rock, metal &amp; nordic folk · strategy tabletop games &amp; RPGs · mountains · theatre · building apps for friends</p>
+  </section>
+</div>
+
+<p class="gdpr">I authorise the processing of my personal data in accordance with Regulation (EU) 2016/679 (GDPR) and Italian Legislative Decree 196/2003.</p>
+
+</main>
+</body>
+</html>
