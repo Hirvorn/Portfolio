@@ -1,0 +1,63 @@
+# Gionata Barale
+
+> Senior Android Engineer — Kotlin & Compose Multiplatform. I turn product ideas into mobile features that reach production — tested, measurable and built to last — with Kotlin Multiplatform, Compose and a disciplined, AI-augmented engineering workflow.
+
+Senior Android Engineer with 13+ years of shipping software, from banking apps to the connected-car apps of 14 Stellantis brands. Specialised in Kotlin Multiplatform and Compose Multiplatform, focused on delivering real innovation and measurable product value, and known for an AI-augmented way of working that turns requirements into testable features with production-grade quality.
+
+- Location: Turin, Italy (open to relocation, hybrid/on-site preferred, remote possible)
+- Availability: Open to new opportunities
+- Languages: Italian (Native), English (Fluent), French (Basic)
+- Contact: barale.gionata@gmail.com · LinkedIn https://www.linkedin.com/in/gionata-barale
+
+## Core expertise
+
+### Mobile software engineering
+Production Android apps where failure is not an option: cars that unlock remotely, banks that authenticate with biometrics.
+- Built security-critical Remote Commands for the connected-car apps of 14 Stellantis brands
+- Part of the first Stellantis team to migrate a production app from Views to Jetpack Compose
+- Designed the main Bluetooth communication service between app and vehicle
+- Owned the European Google Play Console: releases, health and vitals for the group’s apps
+Skills: Kotlin, Jetpack Compose, Coroutines & Flow, MVI / MVVM, Modularisation, Security & biometrics, Bluetooth LE, Performance, Unit / UI testing, CI/CD, Play Console
+
+### Kotlin & Compose Multiplatform
+One Kotlin codebase, native results: shared business logic and shared UI across Android and iOS without giving up quality.
+- Architect shared modules with clean boundaries: domain, data and presentation in common code
+- Ship shared UI with Compose Multiplatform while keeping platform-native integrations where they matter
+- Plan incremental migrations from Android-only codebases to KMP — no big-bang rewrites
+- Took a production connected-car app from 0% to 30% shared code across Android and iOS, heading towards 70%
+Skills: Kotlin Multiplatform, Compose Multiplatform, expect / actual, Ktor, SQLDelight, Koin, Swift interop, Gradle convention plugins, Shared ViewModels
+
+### AI-augmented engineering
+I use AI the structured way: requirements get interrogated, specs become tests, agents implement, humans decide. Faster, and better.
+- Requirements stress-tested with LLMs before a line of code is written
+- Specs with acceptance criteria that become the tests agents must turn green
+- Context engineering: project memory, reusable skills and sub-agents tuned to the codebase
+- Every AI-written change goes through review, verification and quality gates before production
+Skills: Claude Code, Agentic workflows, Context engineering, CLAUDE.md / skills, Sub-agents, Spec-driven dev, AI-assisted TDD, AI code review, Prompt design
+
+## Experience
+
+- Senior Android Engineer · Tech Lead · Google Play Developer, Stellantis (Jul 2022 — Present): Building the next-generation connected-car app for Abarth, Alfa Romeo, Chrysler, Citroën, Dodge, DS, FIAT, Jeep, Lancia, Maserati, Opel, Peugeot, Ram and Vauxhall, plus the Free2Move and Leasys mobility services and a collaboration with Leapmotor; own Remote Commands and security features. Delivering product innovation with Kotlin Multiplatform and Compose Multiplatform, through an AI-augmented workflow: requirements → specs → tested features → production. Introduced Jetpack Compose and led my team’s full migration from Views, now helping other teams migrate; designed the main Bluetooth service; European owner of the Google Play Console (now handed over to a dedicated team); mentor juniors under SAFe 6.0.
+- Android Developer · SaaS & Web Developer, Etinet (2020 — Jun 2022): Kotlin + Jetpack Compose banking and energy apps with biometrics, advanced security and modular architecture (Banca del Piemonte, Repower, Banco Azzoaglio). Web apps and management systems (La Stampa, Specchio dei Tempi, CoRipet) and database services handling millions of daily requests.
+- C++ / C# Developer · Junior Data Analyst, Bottero Glass Technologies (2018): Multi-threaded client/server software classifying critical data from Siemens PLCs. Remote maintenance of codebases for plants in China, India, Brazil, Slovakia, Czechia, Germany, France and Italy.
+- Freelance Android / C# Developer, Independent (2013 — 2020): Many small apps for local businesses, including a DJI drone companion app for flight statistics and analytics. In parallel: IT hardware specialist, network technician and web developer.
+
+## Brands and clients whose products include my code
+
+Maserati, Jeep, Alfa Romeo, Dodge, Ram, Chrysler, FIAT, Abarth, Lancia, Peugeot, Citroën, DS, Opel, Vauxhall, Free2Move, Leasys, Leapmotor, La Stampa, Repower, Banca del Piemonte, CoRipet, Bottero
+
+## Topics
+
+Android development, Kotlin, Kotlin Multiplatform, Compose Multiplatform, Jetpack Compose, Mobile software architecture, Kotlin Coroutines, Automotive connected-car apps, Mobile app security, Test-driven development, AI-assisted software engineering, Agentic coding, Context engineering, Spec-driven development
+
+## Pages
+
+- [Home](https://hirvorn.github.io/Portfolio/): profile, expertise, selected work, experience, contact
+- [How I build software with AI](https://hirvorn.github.io/Portfolio/ai/): the AI-augmented, test-first engineering method
+- [Kotlin Multiplatform & Compose Multiplatform, done pragmatically](https://hirvorn.github.io/Portfolio/work/kotlin-multiplatform/): My approach to Kotlin Multiplatform and Compose Multiplatform — shared logic and UI for Android and iOS, incremental migration and native quality.
+- [Remote Commands for 14 connected-car brands](https://hirvorn.github.io/Portfolio/work/stellantis-remote-commands/): How I built security-critical Remote Commands — lock, unlock, horn, lights, climate — in the Stellantis connected-car Android app used by Maserati, Jeep, FIAT and more.
+- [Leading the first full migration of a Stellantis app from Views to Jetpack Compose](https://hirvorn.github.io/Portfolio/work/jetpack-compose-migration/): How we migrated a large production automotive Android app from XML Views to Jetpack Compose incrementally, without freezing feature delivery.
+- [The Bluetooth communication service between app and car](https://hirvorn.github.io/Portfolio/work/bluetooth-vehicle-service/): Designing the main Bluetooth service that lets the Stellantis Android app talk directly to the vehicle — reliable connections, background work and testable protocols.
+- [Running Google Play for Stellantis in Europe](https://hirvorn.github.io/Portfolio/work/google-play-console/): As European owner of the Stellantis Android Google Play Console I managed releases, staged rollouts, vitals and app health for multiple brand apps.
+- [Secure banking and energy apps with biometrics](https://hirvorn.github.io/Portfolio/work/etinet-banking-apps/): Kotlin and Jetpack Compose Android apps for banks and utilities — biometric authentication, advanced security, modular architecture — plus high-traffic backends.
+- [Industrial software for glass plants in eight countries](https://hirvorn.github.io/Portfolio/work/bottero-plc-systems/): Multi-threaded C++ and C# client/server software classifying critical data from Siemens PLCs, maintained remotely for glass plants worldwide.
