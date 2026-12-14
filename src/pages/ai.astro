@@ -25,7 +25,7 @@ const schema = [
 <Base title={title} description={description} path="ai" ogKey="ai" type="article" schema={schema}>
   <article>
     <header class="container page-head">
-      <nav aria-label="Breadcrumb" class="crumbs mono"><a href={href()}>Home</a> <span aria-hidden="true">/</span> <span aria-current="page">AI method</span></nav>
+      <nav aria-label="Breadcrumb" class="crumbs mono"><a class="tap" href={href()}>Home</a> <span aria-hidden="true">/</span> <span aria-current="page">AI method</span></nav>
       <p class="eyebrow">Method</p>
       <h1>How I build software with AI.</h1>
       <p class="lede">
@@ -100,10 +100,16 @@ const schema = [
     gap: 1.5rem;
   }
   .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.35rem;
     color: var(--fg-faint);
   }
   .crumbs a {
     color: var(--fg-muted);
+    min-width: 44px;
+    justify-content: center;
   }
   h1 {
     font-size: var(--step-5);

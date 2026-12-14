@@ -28,7 +28,7 @@ import { href, isTodo } from '../lib/url';
           <ul class="tags" role="list" aria-label={`${p.title} skills`}>
             {p.tags.map((t) => <li class="tag">{t}</li>)}
           </ul>
-          {p.link && <a class="more link" href={href(p.link.href)}>{p.link.label} <span aria-hidden="true">→</span></a>}
+          {p.link && <a class="more link tap" href={href(p.link.href)}>{p.link.label} <span aria-hidden="true">→</span></a>}
         </article>
       ))}
     </div>
@@ -53,8 +53,10 @@ import { href, isTodo } from '../lib/url';
     overflow: hidden;
     transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
   }
-  .pillar:hover {
-    border-color: var(--line-strong);
+  @media (hover: hover) {
+    .pillar:hover {
+      border-color: var(--line-strong);
+    }
   }
   .pillar::before {
     content: '';
@@ -117,6 +119,15 @@ import { href, isTodo } from '../lib/url';
   @media (max-width: 1080px) {
     .pillars {
       grid-template-columns: 1fr;
+    }
+  }
+  /* Phones: keep each card scannable — the top keywords only (the full stack has its own section). */
+  @media (max-width: 640px) {
+    .pillar {
+      gap: 1rem;
+    }
+    .pillar .tags li:nth-child(n + 7) {
+      display: none;
     }
   }
 </style>

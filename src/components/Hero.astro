@@ -206,14 +206,14 @@ const log = [
   .term-bar code {
     margin-left: auto;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--fg-faint);
   }
   .term-body {
     margin: 0;
     padding: 1.25rem 1.25rem 1.5rem;
     font-family: var(--font-mono);
-    font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.84rem);
+    font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.84rem);
     line-height: 2;
     white-space: pre-wrap;
     color: var(--fg);
@@ -266,7 +266,7 @@ const log = [
   .terminal figcaption {
     padding: 0 1.25rem 1rem;
     color: var(--fg-faint);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 
   /* Figures */
@@ -313,6 +313,37 @@ const log = [
     .figure:nth-child(n + 3) {
       border-top: 1px solid var(--line);
       margin-top: 1.5rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 2.5rem;
+    }
+    .status {
+      margin-bottom: 1.5rem;
+      gap: 0.35rem 0.6rem;
+    }
+    .pitch {
+      margin-top: 1.25rem;
+    }
+    .actions {
+      margin-top: 1.75rem;
+    }
+    /* Primary action full-width, within easy thumb reach */
+    .actions .btn-primary {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+    .actions .btn:not(.btn-primary) {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding-inline: 1rem;
+    }
+    .figures {
+      margin-top: 3rem;
+    }
+    .figure {
+      padding-top: 1.1rem;
     }
   }
   @media (max-width: 520px) {

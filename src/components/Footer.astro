@@ -7,13 +7,13 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container inner">
     <p class="colophon mono">
-      Built with Astro — static HTML, no client-side framework, under 3 KB of JavaScript.
+      Built with Astro — static HTML, no client-side framework, about 3 KB of JavaScript.
     </p>
     <div class="meta mono">
       <span>© {year} {profile.name}</span>
       <span>{profile.location.city}, {profile.location.country}</span>
-      <a class="link" href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
-      <a class="link" href={href('llms.txt')}>llms.txt</a>
+      <a class="link tap" href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+      <a class="link tap" href={href('llms.txt')}>llms.txt</a>
     </div>
   </div>
 </footer>
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
   .site-footer {
     margin-top: var(--section-space);
     border-top: 1px solid var(--line);
-    padding-block: 2.5rem 3rem;
+    padding-block: 2.5rem calc(3rem + env(safe-area-inset-bottom));
     color: var(--fg-faint);
   }
   .inner {
@@ -36,6 +36,7 @@ const year = new Date().getFullYear();
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    align-items: center;
+    gap: 0 1.5rem;
   }
 </style>

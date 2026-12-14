@@ -64,7 +64,17 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
       radial-gradient(ellipse 60% 80% at 100% 0%, var(--accent-soft), transparent 70%),
       var(--bg-card);
   }
-  .card-link:hover {
+  @media (hover: hover) {
+    .card-link:hover {
+      border-color: var(--line-strong);
+      background-color: var(--bg-raised);
+    }
+    .card-link:hover .go {
+      color: var(--accent);
+      transform: translate(3px, -3px);
+    }
+  }
+  .card-link:active {
     border-color: var(--line-strong);
     background-color: var(--bg-raised);
   }
@@ -101,10 +111,6 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
     color: var(--fg-faint);
     transition: transform 0.3s var(--ease), color 0.3s;
   }
-  .card-link:hover .go {
-    color: var(--accent);
-    transform: translate(3px, -3px);
-  }
   @media (max-width: 960px) {
     .bento {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -113,6 +119,10 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
   @media (max-width: 640px) {
     .bento {
       grid-template-columns: 1fr;
+    }
+    .card-link {
+      min-height: 0;
+      padding-bottom: 1.5rem;
     }
     .size-lg {
       grid-column: auto;
