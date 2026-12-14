@@ -89,7 +89,7 @@ const { full = false } = Astro.props;
   }
   .cmd {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--fs-label);
     color: var(--fg-faint);
     white-space: nowrap;
     overflow: hidden;
@@ -102,12 +102,12 @@ const { full = false } = Astro.props;
   }
   .summary {
     color: var(--fg-muted);
-    font-size: 0.92rem;
+    font-size: var(--fs-small);
     line-height: 1.5;
   }
   .detail {
     color: var(--fg-muted);
-    font-size: 0.92rem;
+    font-size: var(--fs-small);
     line-height: 1.6;
   }
   .artifact {
@@ -115,7 +115,7 @@ const { full = false } = Astro.props;
     padding-top: 0.75rem;
     border-top: 1px dashed var(--line);
     color: var(--fg);
-    font-size: 0.75rem;
+    font-size: var(--fs-label);
   }
   .step:last-child .artifact {
     color: var(--accent);
@@ -136,7 +136,7 @@ const { full = false } = Astro.props;
   }
   .principle p {
     color: var(--fg-muted);
-    font-size: 0.95rem;
+    font-size: var(--fs-small);
     line-height: 1.55;
   }
   .cta-row {

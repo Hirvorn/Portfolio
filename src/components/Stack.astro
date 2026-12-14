@@ -13,7 +13,7 @@ import { stack } from '../data/stack';
         <div class="row reveal">
           <dt class="mono">{g.group}</dt>
           <dd>
-            <ul role="list" class="tags">
+            <ul role="list" class="tags" tabindex="0" aria-label={g.group}>
               {g.items.map((i) => <li class="tag">{i}</li>)}
             </ul>
           </dd>
@@ -42,14 +42,36 @@ import { stack } from '../data/stack';
   }
   dd {
     margin: 0;
+    min-width: 0;
   }
   .tag {
-    font-size: 0.8rem;
+    font-size: var(--fs-label);
     color: var(--fg);
   }
   @media (max-width: 720px) {
     .row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 1.25rem;
+    }
+    /* Phones: one swipeable row per group instead of a tall wall of chips.
+       Chips run edge to edge so the cut-off one signals "swipe for more". */
+    .tags {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter-x));
+      padding-inline: var(--gutter-x);
+      scroll-padding-inline: var(--gutter-x);
+    }
+    .tags::-webkit-scrollbar {
+      display: none;
+    }
+    .tag {
+      scroll-snap-align: start;
     }
   }
 </style>

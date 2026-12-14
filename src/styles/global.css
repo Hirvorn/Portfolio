@@ -25,6 +25,12 @@
   --step-4: clamp(2.6rem, 1.8rem + 4.2vw, 5.5rem);
   --step-5: clamp(3.2rem, 1.6rem + 7.5vw, 8.5rem);
 
+  /* UI text roles (phones get larger values below) */
+  --fs-label: 0.75rem; /* mono labels: kickers, meta, captions */
+  --fs-tag: 0.75rem; /* keyword chips */
+  --fs-small: 0.95rem; /* secondary body: card text, lists */
+  --ls-label: 0.08em; /* letter-spacing for uppercase labels */
+
   --radius: 14px;
   --radius-sm: 8px;
   --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
@@ -164,7 +170,7 @@ p {
   font-size: var(--step--1);
   color: var(--fg-faint);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--ls-label);
 }
 .eyebrow::before {
   content: '';
@@ -192,7 +198,7 @@ p {
 }
 .tag {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-tag);
   line-height: 1;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--line-strong);
@@ -270,9 +276,23 @@ p {
 
 /* ───────────────────────── Small screens ───────────────────────── */
 @media (max-width: 640px) {
+  /* Mobile type scale, following iOS / Material guidance:
+     ~17px body, >=14px secondary text and labels, brighter secondary colours for small screens outdoors. */
   :root {
     --header-h: 3.75rem;
     --section-space: 4.5rem;
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.25rem;
+    --fs-label: 0.875rem;
+    --fs-tag: 0.8125rem;
+    --fs-small: 1rem;
+    --ls-label: 0.04em;
+    --fg-muted: #bdbdb5;
+    --fg-faint: #a3a39c;
+  }
+  .mono {
+    font-size: 0.875em;
   }
   .section-head {
     margin-bottom: 2rem;
@@ -281,8 +301,7 @@ p {
     font-size: clamp(2.2rem, 1.2rem + 5vw, 2.6rem);
   }
   .tag {
-    font-size: 0.75rem;
-    padding: 0.4rem 0.55rem;
+    padding: 0.5rem 0.7rem;
   }
 }
 

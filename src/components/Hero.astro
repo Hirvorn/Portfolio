@@ -206,7 +206,7 @@ const log = [
   .term-bar code {
     margin-left: auto;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--fs-label);
     color: var(--fg-faint);
   }
   .term-body {
@@ -266,7 +266,7 @@ const log = [
   .terminal figcaption {
     padding: 0 1.25rem 1rem;
     color: var(--fg-faint);
-    font-size: 0.75rem;
+    font-size: var(--fs-label);
   }
 
   /* Figures */
@@ -317,11 +317,35 @@ const log = [
   }
   @media (max-width: 640px) {
     .hero {
-      padding-top: 2.5rem;
+      padding-top: 2.25rem;
     }
+    /* Status as two clean lines: availability, then location */
     .status {
       margin-bottom: 1.5rem;
-      gap: 0.35rem 0.6rem;
+      gap: 0.25rem 0.5rem;
+      color: var(--fg);
+    }
+    .status .sep {
+      display: none;
+    }
+    .status > span:nth-of-type(2) {
+      flex: 1 0 calc(100% - 1.2rem);
+    }
+    .status > span:nth-of-type(4),
+    .status > span:nth-of-type(6) {
+      color: var(--fg-muted);
+    }
+    .status > span:nth-of-type(6)::before {
+      content: '· ';
+      color: var(--fg-faint);
+    }
+    .status > span:nth-of-type(4) {
+      padding-left: 1.05rem;
+    }
+    /* The terminal is decorative and made of small monospace text: skip it on phones.
+       The same method is shown, readable, in the "How I work with AI" section. */
+    .terminal {
+      display: none;
     }
     .pitch {
       margin-top: 1.25rem;

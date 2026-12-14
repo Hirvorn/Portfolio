@@ -26,7 +26,7 @@ export const experience: Role[] = [
     place: 'Savigliano, Italy',
     period: '2020 — Jun 2022',
     highlights: [
-      'Kotlin + Jetpack Compose banking and energy apps with biometrics, advanced security and modular architecture (Banca del Piemonte, Repower, Banco Azzoaglio).',
+      'Kotlin banking and energy apps (Jetpack Compose on the newer ones) with biometrics, Android Keystore, certificate pinning and modular architecture, for Banca del Piemonte, Repower, Banco Azzoaglio, Valtek, Desa and others.',
       'Web apps and management systems (La Stampa, Specchio dei Tempi, CoRipet) and database services handling millions of daily requests.',
     ],
   },

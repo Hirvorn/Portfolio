@@ -20,7 +20,7 @@ export const pillars: Pillar[] = [
       'Production Android apps where failure is not an option: cars that unlock remotely, banks that authenticate with biometrics.',
     proof: [
       'Built security-critical Remote Commands for the connected-car apps of 14 Stellantis brands',
-      'Part of the first Stellantis team to migrate a production app from Views to Jetpack Compose',
+      'Introduced Jetpack Compose and led the first full migration of a Stellantis app from Views, now helping other teams',
       'Designed the main Bluetooth communication service between app and vehicle',
       'Owned the European Google Play Console: releases, health and vitals for the group’s apps',
     ],

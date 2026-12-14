@@ -60,3 +60,10 @@
   gap: 0.75rem;
   margin-top: 2.5rem;
 }
+
+@media (max-width: 640px) {
+  .prose {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+}
