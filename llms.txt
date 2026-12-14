@@ -14,7 +14,7 @@ Senior Android Engineer with 13+ years of shipping software, from banking apps t
 ### Mobile software engineering
 Production Android apps where failure is not an option: cars that unlock remotely, banks that authenticate with biometrics.
 - Built security-critical Remote Commands for the connected-car apps of 14 Stellantis brands
-- Part of the first Stellantis team to migrate a production app from Views to Jetpack Compose
+- Introduced Jetpack Compose and led the first full migration of a Stellantis app from Views, now helping other teams
 - Designed the main Bluetooth communication service between app and vehicle
 - Owned the European Google Play Console: releases, health and vitals for the group’s apps
 Skills: Kotlin, Jetpack Compose, Coroutines & Flow, MVI / MVVM, Modularisation, Security & biometrics, Bluetooth LE, Performance, Unit / UI testing, CI/CD, Play Console
@@ -38,7 +38,7 @@ Skills: Claude Code, Agentic workflows, Context engineering, CLAUDE.md / skills,
 ## Experience
 
 - Senior Android Engineer · Tech Lead · Google Play Developer, Stellantis (Jul 2022 — Present): Building the next-generation connected-car app for Abarth, Alfa Romeo, Chrysler, Citroën, Dodge, DS, FIAT, Jeep, Lancia, Maserati, Opel, Peugeot, Ram and Vauxhall, plus the Free2Move and Leasys mobility services and a collaboration with Leapmotor; own Remote Commands and security features. Delivering product innovation with Kotlin Multiplatform and Compose Multiplatform, through an AI-augmented workflow: requirements → specs → tested features → production. Introduced Jetpack Compose and led my team’s full migration from Views, now helping other teams migrate; designed the main Bluetooth service; European owner of the Google Play Console (now handed over to a dedicated team); mentor juniors under SAFe 6.0.
-- Android Developer · SaaS & Web Developer, Etinet (2020 — Jun 2022): Kotlin + Jetpack Compose banking and energy apps with biometrics, advanced security and modular architecture (Banca del Piemonte, Repower, Banco Azzoaglio). Web apps and management systems (La Stampa, Specchio dei Tempi, CoRipet) and database services handling millions of daily requests.
+- Android Developer · SaaS & Web Developer, Etinet (2020 — Jun 2022): Kotlin banking and energy apps (Jetpack Compose on the newer ones) with biometrics, Android Keystore, certificate pinning and modular architecture, for Banca del Piemonte, Repower, Banco Azzoaglio, Valtek, Desa and others. Web apps and management systems (La Stampa, Specchio dei Tempi, CoRipet) and database services handling millions of daily requests.
 - C++ / C# Developer · Junior Data Analyst, Bottero Glass Technologies (2018): Multi-threaded client/server software classifying critical data from Siemens PLCs. Remote maintenance of codebases for plants in China, India, Brazil, Slovakia, Czechia, Germany, France and Italy.
 - Freelance Android / C# Developer, Independent (2013 — 2020): Many small apps for local businesses, including a DJI drone companion app for flight statistics and analytics. In parallel: IT hardware specialist, network technician and web developer.
 
